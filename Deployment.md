@@ -5,7 +5,7 @@ Nakatomi runs anywhere a Dockerfile + Postgres can run. Four supported paths.
 ## Railway (recommended)
 
 ```mermaid
-%%{init: {"look": "handDrawn", "theme": "neutral"}}%%
+%%{init: {"look": "handDrawn", "theme": "dark"}}%%
 flowchart LR
     GH[GitHub repo] -->|push| Build[Railway build]
     Build --> Img[Docker image]

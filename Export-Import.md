@@ -5,7 +5,7 @@ Portable workspace dumps. Makes the "user owns their data" ethos real.
 ## Round-trip
 
 ```mermaid
-%%{init: {"look": "handDrawn", "theme": "neutral"}}%%
+%%{init: {"look": "handDrawn", "theme": "dark"}}%%
 flowchart LR
     A[(Workspace A<br/>source)] -->|GET /export| Doc[["nakatomi-&lt;slug&gt;-&lt;date&gt;.json"]]
     Doc -->|POST /import| B[(Workspace B<br/>target)]

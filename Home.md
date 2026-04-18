@@ -38,7 +38,7 @@ other MCP-capable agent can operate it directly — no human UI in the loop.
 ## At a glance
 
 ```mermaid
-%%{init: {"look": "handDrawn", "theme": "neutral"}}%%
+%%{init: {"look": "handDrawn", "theme": "dark"}}%%
 flowchart LR
     Agents[Claude / ChatGPT<br/>Cursor / Perplexity] --> Nakatomi
     CLI[curl / scripts] --> Nakatomi

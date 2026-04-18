@@ -7,7 +7,7 @@ a bidirectional bridge to external memory providers.
 ## How it works
 
 ```mermaid
-%%{init: {"look": "handDrawn", "theme": "neutral"}}%%
+%%{init: {"look": "handDrawn", "theme": "dark"}}%%
 flowchart LR
     W[CRM mutation] --> Emit
     Emit --> TL[(timeline)]

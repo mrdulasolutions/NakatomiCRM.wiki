@@ -6,7 +6,7 @@ delivery log.
 ## How the queue works
 
 ```mermaid
-%%{init: {"look": "handDrawn", "theme": "neutral"}}%%
+%%{init: {"look": "handDrawn", "theme": "dark"}}%%
 sequenceDiagram
     participant Route as CRM mutation
     participant Emit as emit()

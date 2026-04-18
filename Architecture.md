@@ -6,7 +6,7 @@ in the repo for the canonical copy; this page mirrors it with extra context.
 ## Component overview
 
 ```mermaid
-%%{init: {"look": "handDrawn", "theme": "neutral"}}%%
+%%{init: {"look": "handDrawn", "theme": "dark"}}%%
 flowchart LR
     Claude[Claude Desktop]
     ChatGPT[ChatGPT]
@@ -48,7 +48,7 @@ flowchart LR
 ## Durable webhook delivery
 
 ```mermaid
-%%{init: {"look": "handDrawn", "theme": "neutral"}}%%
+%%{init: {"look": "handDrawn", "theme": "dark"}}%%
 sequenceDiagram
     participant Route
     participant Emit as emit()
@@ -75,7 +75,7 @@ Retry backoff schedule: `[2, 8, 30, 120, 300]` seconds. Tunable via
 ## Ingest pipeline
 
 ```mermaid
-%%{init: {"look": "handDrawn", "theme": "neutral"}}%%
+%%{init: {"look": "handDrawn", "theme": "dark"}}%%
 flowchart LR
     Agent[Agent /<br/>upload] -->|POST /ingest| Dispatch{format?}
     Dispatch -->|csv| A1[csv adapter]
@@ -93,7 +93,7 @@ See [[Ingest]] for adapter details and custom mappings.
 ## Memory cross-linking
 
 ```mermaid
-%%{init: {"look": "handDrawn", "theme": "neutral"}}%%
+%%{init: {"look": "handDrawn", "theme": "dark"}}%%
 flowchart LR
     W[CRM mutation] --> Emit
     Emit --> TL[(timeline)]
@@ -114,7 +114,7 @@ references already on file.
 ## Export / import round-trip
 
 ```mermaid
-%%{init: {"look": "handDrawn", "theme": "neutral"}}%%
+%%{init: {"look": "handDrawn", "theme": "dark"}}%%
 flowchart LR
     A[(Workspace A)] -->|GET /export| Doc[["json doc"]]
     Doc -->|POST /import| B[(Workspace B)]

@@ -6,7 +6,7 @@ Normalize external data into clean CRM rows. One endpoint — `POST /ingest`
 ## Pipeline
 
 ```mermaid
-%%{init: {"look": "handDrawn", "theme": "neutral"}}%%
+%%{init: {"look": "handDrawn", "theme": "dark"}}%%
 flowchart LR
     In[POST /ingest] --> Dispatch{format}
     Dispatch -->|csv| A1[csv]
