@@ -2,6 +2,13 @@
 
 Nakatomi runs anywhere a Dockerfile + Postgres can run. Four supported paths.
 
+> **Read this first:** [docs/DEPLOYMENT_LESSONS.md](https://github.com/mrdulasolutions/NakatomiCRM/blob/main/docs/DEPLOYMENT_LESSONS.md)
+> captures the eleven gotchas we hit on our first Railway deploy (shell
+> wrapping, migration ordering, driver mismatch, duplicate Postgres, mcp
+> + pydantic version coupling, healthcheck timing, buffered stdout, log
+> CLI quirks). If you're deploying to a new cloud target for the first
+> time, walk the checklist at the top of that doc before anything else.
+
 ## Railway (recommended)
 
 ```mermaid
