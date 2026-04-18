@@ -30,6 +30,14 @@ expected close date. Read-only — to move a deal, use `PATCH /deals/{id}`
 or the MCP `move_deal_stage` tool; the dashboard reflects the change on
 next load. Fetches up to 4,000 deals per pipeline via cursor pagination.
 
+**Webhooks** — subscriber health + delivery log. Each subscription shows
+its URL, a status badge (healthy / N failures / disabled), and when it
+last fired. Click a subscription to expand its last 50 deliveries; each
+delivery row includes status (pending/succeeded/dead), attempt count,
+HTTP response code, error string (if any), and the first 400 bytes of
+the response body. Filter the expanded view by status via the dropdown
+to isolate failures.
+
 ## Safety
 
 - Binds to whatever the app binds to. If that's `0.0.0.0`, the dashboard
@@ -58,7 +66,6 @@ cp -R .claude/skills/nakatomi-dashboard ~/.claude/skills/
 
 ## Planned (v2)
 
-- Webhook delivery log view (per hook, per status)
 - Memory link inspector (per entity)
 - Custom field explorer
 - Keyboard nav (hjkl-style)
