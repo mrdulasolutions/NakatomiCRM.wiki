@@ -1,6 +1,15 @@
 # Authentication
 
-Two flavors, same header.
+Three flavors:
+
+1. **API keys** (`nk_...`) — for agents, scripts, and CLI-configured MCP
+   clients (Claude Code, Cursor). Format: `Authorization: Bearer nk_...`.
+2. **User JWTs** — for humans on REST. `POST /auth/login` → token.
+3. **OAuth 2.1** — for MCP clients that speak OAuth (Claude Desktop's
+   "Add Custom Connector" GUI, ChatGPT Custom Connectors). The client
+   runs a PKCE authorization-code flow against our `/oauth/*` endpoints
+   in a browser and stores the resulting tokens. No copy-paste. See
+   §OAuth 2.1 below.
 
 ## API keys — the agent path
 
@@ -113,5 +122,70 @@ tokens you hand to a contractor's agent.
 - Passwords use bcrypt (pinned to 4.0.1 for passlib compatibility).
 - `SECRET_KEY` signs JWTs — set it to `openssl rand -hex 32` in production
   and never commit it.
+
+## OAuth 2.1
+
+Nakatomi speaks OAuth 2.1 over HTTP for MCP clients that expect it (Claude
+Desktop's connector GUI, ChatGPT Custom Connectors, anything else
+following the MCP auth spec).
+
+### Discovery
+
+- `/.well-known/oauth-authorization-server` — RFC 8414 metadata
+- `/.well-known/oauth-protected-resource` — RFC 9728 metadata
+
+MCP clients usually fetch the first endpoint automatically when you hand
+them your server URL.
+
+### Endpoints
+
+| Route | Purpose |
+| --- | --- |
+| `POST /oauth/register` | RFC 7591 dynamic client registration (public clients only — PKCE) |
+| `GET  /oauth/authorize` | Login + consent HTML |
+| `POST /oauth/authorize` | Form submit → redirect with `code` |
+| `POST /oauth/token` | Exchange `code` for tokens; or `refresh_token` grant |
+| `POST /oauth/revoke` | RFC 7009 revocation |
+
+### The flow (what your MCP client does)
+
+1. Client hits `/.well-known/oauth-authorization-server` to learn the auth
+   endpoints.
+2. Client `POST /oauth/register` with its `redirect_uris` and gets back a
+   `client_id`.
+3. Client opens the browser to
+   `/oauth/authorize?response_type=code&client_id=…&redirect_uri=…&code_challenge=…&code_challenge_method=S256&state=…&scope=mcp`.
+4. User logs in (Nakatomi email + password). If they're in multiple
+   workspaces, they pick one.
+5. Nakatomi redirects the browser to `redirect_uri?code=…&state=…`.
+6. Client `POST /oauth/token` with `grant_type=authorization_code`, the
+   `code`, the original `redirect_uri`, and the `code_verifier` that
+   hashes to the `code_challenge`. Gets back:
+   ```json
+   { "access_token": "nk_…", "token_type": "Bearer", "expires_in": 3600,
+     "refresh_token": "nk_…", "scope": "mcp" }
+   ```
+7. Client uses `Authorization: Bearer <access_token>` on every MCP call.
+8. After ~1 hour, client `POST /oauth/token` with
+   `grant_type=refresh_token` to rotate.
+
+### Scopes
+
+Single scope for v1: `mcp`. Grants full workspace access at the user's
+membership role (`owner`, `admin`, `member`, `readonly`). Finer-grained
+scopes are a v2 roadmap item.
+
+### Token storage
+
+Access and refresh tokens are stored as `ApiKey` rows. Same format as
+manually-minted keys — same `get_principal` validation path. Access
+tokens carry a 1-hour `expires_at`; refresh tokens carry 30 days. Every
+refresh rotates both.
+
+### Revoking
+
+`POST /oauth/revoke` with `token=<access_or_refresh>`. Also applies when
+the user deletes the corresponding row through `DELETE
+/workspace/api-keys/<id>` — tokens are just API keys.
 
 See also: [SECURITY.md](https://github.com/mrdulasolutions/NakatomiCRM/blob/main/SECURITY.md).
