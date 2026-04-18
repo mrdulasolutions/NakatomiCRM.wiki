@@ -14,10 +14,21 @@ when prompted — it's stored in a cookie scoped to `/dashboard`.
 
 ## What you see
 
+Two tabs at the top:
+
+**Audit** (default) — read-only grid of six panels:
+
 - **Timeline** — workspace-wide event stream, newest first
 - **Recent contacts / companies / deals** — last 20 of each
 - **Open tasks** — with due dates
 - **Webhook deliveries** — with failure counts
+
+**Kanban** — deals grouped by stage across the default pipeline. Each column
+shows the stage name + count + total deal value; Won and Lost stages are
+colored to stand out. Cards carry deal name, amount, status, and
+expected close date. Read-only — to move a deal, use `PATCH /deals/{id}`
+or the MCP `move_deal_stage` tool; the dashboard reflects the change on
+next load. Fetches up to 4,000 deals per pipeline via cursor pagination.
 
 ## Safety
 
@@ -47,11 +58,10 @@ cp -R .claude/skills/nakatomi-dashboard ~/.claude/skills/
 
 ## Planned (v2)
 
-- Deal pipeline kanban (read-only)
 - Webhook delivery log view (per hook, per status)
 - Memory link inspector (per entity)
 - Custom field explorer
-- Dark mode + keyboard nav
+- Keyboard nav (hjkl-style)
 - OAuth login instead of bearer-in-cookie
 
 Dashboard depth is an explicit v2 roadmap item — see
