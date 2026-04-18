@@ -38,6 +38,14 @@ HTTP response code, error string (if any), and the first 400 bytes of
 the response body. Filter the expanded view by status via the dropdown
 to isolate failures.
 
+**Memory** — inspector for every link between a CRM entity and an
+external memory (DocDeploy / Supermemory / GBrain). Each row is a
+connector pill + entity pill + the external memory id + the
+cross-linked CRM row id + the author note (if any). Filter by
+connector, entity type, or both. Paginates 50 at a time; click "load 50
+more" to extend. The header shows which connectors are enabled in this
+deployment.
+
 ## Safety
 
 - Binds to whatever the app binds to. If that's `0.0.0.0`, the dashboard
@@ -66,7 +74,6 @@ cp -R .claude/skills/nakatomi-dashboard ~/.claude/skills/
 
 ## Planned (v2)
 
-- Memory link inspector (per entity)
 - Custom field explorer
 - Keyboard nav (hjkl-style)
 - OAuth login instead of bearer-in-cookie

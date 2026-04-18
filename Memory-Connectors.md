@@ -95,6 +95,7 @@ MEMORY_CONNECTORS=docdeploy,supermemory,gbrain
 | Route | Purpose |
 | --- | --- |
 | `GET /memory/connectors` | list enabled adapters |
+| `GET /memory/links` | list every link in the workspace (paginated; filter by connector / entity_type / entity_id) |
 | `POST /memory/recall` | fan-out recall (see shape below) |
 | `POST /memory/link` | cross-link an external memory id with a CRM entity |
 | `DELETE /memory/link/{id}` | remove a link |
