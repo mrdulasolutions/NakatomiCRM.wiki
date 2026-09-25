@@ -45,6 +45,22 @@ flowchart LR
 - Memory providers (DocDeploy, Supermemory, GBrain)
 - The subscribers on the other end of your webhooks
 
+## Agent OS layer (P5)
+
+```mermaid
+%%{init: {"look": "handDrawn", "theme": "dark"}}%%
+flowchart TB
+    RT[Agent runtimes] --> MCP
+    RT --> REST
+    ORCH[Orchestrator optional] -.-> RT
+    MCP --> Compounds[/agent/* · entity_context/]
+    REST --> Compounds
+    Compounds --> PG[(Postgres + timeline)]
+    PG --> Dash[[Dashboard audit UI]]
+```
+
+Compounds assemble entity bundles for **takeover** and **handoff** without orchestrator-specific code. See **[[Agent-Operating-System]]**.
+
 ## Durable webhook delivery
 
 ```mermaid

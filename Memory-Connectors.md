@@ -1,17 +1,55 @@
 # Memory Connectors
 
-Nakatomi doesn't implement semantic memory on purpose. Agents already have
-good memory systems. Instead, Nakatomi is the **structured spine** and ships
-a bidirectional bridge to external memory providers.
+Nakatomi does **not** implement semantic memory on purpose (**spine, not soul**). Agents and services like Supermemory own rich recall; Nakatomi owns **structured business state** and durable **`MemoryLink`** bridges.
 
-## How it works
+Repo reference: [docs/MEMORY.md](https://github.com/mrdulasolutions/NakatomiCRM/blob/main/docs/MEMORY.md)
+
+---
+
+## Two different things (read this)
+
+| Concept | Controlled by | What it means |
+| --- | --- | --- |
+| **Enabled connectors** | `MEMORY_CONNECTORS` env + API keys | Server can **mirror** timeline events outbound and **`POST /memory/recall`** fan-out |
+| **MemoryLink rows** | Postgres (always) | Durable **CRM ↔ external id** map; created via REST/MCP/import **even when env connectors are off** |
+
+The **[[Dashboard]]** Memory tab shows both:
+
+- `supermemory, docdeploy` — adapters registered on this deploy
+- `MEMORY_CONNECTORS off · 3 linked: supermemory` — links exist from MCP `memory_link` / handoff demos; enable env vars for auto-mirror + recall
+
+**Conflict rule (today):** structured CRM fields win; inbound memory webhooks create links, they do not silently overwrite deals/contacts.
+
+**Roadmap (P3.6):** stronger connector contract — provenance, lifecycle, reprojection, health — not an in-CRM vector engine.
+
+---
+
+## Architecture
+
+```text
+              Nakatomi BUSINESS STATE
+           timeline · graph · deals · tasks
+                        │
+                 MemoryLink (audit)
+                        │
+            ┌───────────┴───────────┐
+            ▼                       ▼
+     Supermemory              DocDeploy / GBrain
+   semantic documents        (same bridge pattern)
+```
+
+Handoff notes in link `note` fields are often **semantic projections** of Nakatomi state (searchable prose). Amounts, stages, and relationships remain authoritative in Postgres.
+
+---
+
+## How mirroring works (when enabled)
 
 ```mermaid
 %%{init: {"look": "handDrawn", "theme": "dark"}}%%
 flowchart LR
     W[CRM mutation] --> Emit
     Emit --> TL[(timeline)]
-    Emit -.->|configured connectors| MC[DocDeploy /<br/>Supermemory /<br/>GBrain]
+    Emit -.->|MEMORY_CONNECTORS| MC[DocDeploy /<br/>Supermemory /<br/>GBrain]
     MC --> Link[(MemoryLink row)]
 
     R[memory_recall] --> Fan[fan-out]
@@ -20,10 +58,9 @@ flowchart LR
     Merge --> Out[results + crm_links]
 ```
 
-Every CRM write gets mirrored to every enabled connector. Every recall
-fans out across them. Results come back decorated with the `MemoryLink`
-rows already on file, so agents can pivot from a memory back into the CRM
-in the same call.
+Every CRM write can mirror to enabled connectors. **`memory_link`** always creates a link row regardless of env.
+
+---
 
 ## Enable connectors
 
@@ -94,7 +131,7 @@ MEMORY_CONNECTORS=docdeploy,supermemory,gbrain
 
 | Route | Purpose |
 | --- | --- |
-| `GET /memory/connectors` | list enabled adapters |
+| `GET /memory/connectors` | Adapters **enabled in env** (not the same as linked connector names in DB) |
 | `GET /memory/links` | list every link in the workspace (paginated; filter by connector / entity_type / entity_id) |
 | `POST /memory/recall` | fan-out recall (see shape below) |
 | `POST /memory/link` | cross-link an external memory id with a CRM entity |

@@ -6,6 +6,13 @@
 - [[Deployment]]
 - [[Authentication]]
 
+### Agent OS (P5 / P6)
+
+- [[Agent-Operating-System]]
+- [[Protocols-and-Discovery]]
+- [[Workforce-and-Demos]]
+- [[Dashboard]]
+
 ### Agent surface
 
 - [[MCP-Tools]]
@@ -13,19 +20,19 @@
 - [[Webhooks]]
 - [[Agent-Patterns]]
 
-### Subsystems
+### Data & ops
 
 - [[Memory-Connectors]]
 - [[Ingest]]
 - [[Export-Import]]
 - [[Custom-Fields]]
 - [[Rate-Limiting]]
-- [[Dashboard]]
 
 ### Reference
 
 - [[FAQ]]
 - [[Troubleshooting]]
-- [Source](https://github.com/mrdulasolutions/NakatomiCRM)
 - [ROADMAP.md](https://github.com/mrdulasolutions/NakatomiCRM/blob/main/ROADMAP.md)
 - [AgentLab.md](https://github.com/mrdulasolutions/NakatomiCRM/blob/main/AgentLab.md)
+- [ETHOS.md](https://github.com/mrdulasolutions/NakatomiCRM/blob/main/ETHOS.md)
+- [Source](https://github.com/mrdulasolutions/NakatomiCRM)

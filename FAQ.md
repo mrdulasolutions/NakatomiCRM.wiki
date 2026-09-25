@@ -17,10 +17,15 @@ from the agent.
 
 ## Can I migrate from HubSpot / Salesforce / Pipedrive?
 
-Not built-in yet. See [ROADMAP.md](https://github.com/mrdulasolutions/NakatomiCRM/blob/main/ROADMAP.md#v2--later).
-For now: export from your current tool, transform to Nakatomi's `/import`
-shape (documented under [[Export-Import]]), and POST it. Agents can do the
-transform step.
+Yes — importers and generic mapped import are shipped. See [IMPORTS.md](https://github.com/mrdulasolutions/NakatomiCRM/blob/main/docs/IMPORTS.md) and **[[Export-Import]]**.
+
+## Does Nakatomi have a UI?
+
+Not a product CRM UI. Optional **[[Dashboard]]** is read-only audit (timeline, kanban, webhooks, memory links) with screenshots on the wiki.
+
+## What is the Agent OS / P5?
+
+Structured compounds for multi-agent work: `entity_context`, handoffs, actor labels, `explain_change`. See **[[Agent-Operating-System]]** and [ROADMAP P5](https://github.com/mrdulasolutions/NakatomiCRM/blob/main/ROADMAP.md#p5--agent-operating-system).
 
 ## Does it do email?
 
@@ -70,10 +75,9 @@ Yes. Workspaces are first-class. One deployment can host N workspaces;
 API keys scope to their workspace; data is isolated by `workspace_id` on
 every query.
 
-## Does it do SSO?
+## Does it support SSO?
 
-Not in v1. JWT + API keys today. SSO (Google / GitHub OIDC) is on the v2
-roadmap.
+Optional Google / GitHub OIDC — see [SSO.md](https://github.com/mrdulasolutions/NakatomiCRM/blob/main/docs/SSO.md) and **[[Deployment]]**.
 
 ## Can an agent accidentally delete all my data?
 

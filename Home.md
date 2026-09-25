@@ -1,59 +1,146 @@
 # Nakatomi Wiki
 
-A headless, agent-native CRM. Claude, ChatGPT, Cursor, Perplexity, and any
-other MCP-capable agent can operate it directly — no human UI in the loop.
+**Nakatomi** is a headless, agent-native CRM: the **business-state layer** for autonomous workforces. Agents read and write structured truth over **REST**, **MCP**, **A2A**, and **ACP** — without a human product UI in the loop.
 
-## Start here
+**Current release:** [v1.0.10](https://github.com/mrdulasolutions/NakatomiCRM/releases/tag/v1.0.10) · [Changelog](https://github.com/mrdulasolutions/NakatomiCRM/blob/main/CHANGELOG.md)
 
-- **[[Quickstart]]** — get a local stack up in five minutes
-- **[[Architecture]]** — visual tour of how the pieces fit
-- **[[Deployment]]** — Railway, Docker Compose, Fly.io, bare VPS
-- **[[Authentication]]** — API keys vs. user JWTs
-- **[[Troubleshooting]]** — what to do when something's off
+---
 
-## Using Nakatomi from an agent
+## Start here (humans)
 
-- **[[MCP-Tools]]** — every tool on `/mcp` with a worked example
-- **[[REST-API]]** — the full HTTP surface
-- **[[Webhooks]]** — subscribing, HMAC verification, retries
-- **[[Agent-Patterns]]** — see AgentLab for battle-tested recipes
+| Step | Page |
+| --- | --- |
+| 1 | **[[Quickstart]]** — Docker local stack in ~5 minutes |
+| 2 | **[[Architecture]]** — how Postgres, MCP, webhooks, and memory fit together |
+| 3 | **[[Dashboard]]** — optional audit UI (screenshots + tour) |
+| 4 | **[[Deployment]]** — Railway one-click, Docker, Fly, VPS |
+| 5 | **[[Authentication]]** — API keys, scopes, OAuth |
 
-## Subsystems
+## Start here (agents)
 
-- **[[Memory-Connectors]]** — DocDeploy, Supermemory, GBrain bridge
-- **[[Ingest]]** — CSV, JSON, vCard, text → CRM rows
-- **[[Export-Import]]** — portable JSON round-trip
-- **[[Custom-Fields]]** — workspace-scoped field registry
-- **[[Rate-Limiting]]** — per-API-key throttling
-- **[[Dashboard]]** — optional local audit UI
+| Step | Page |
+| --- | --- |
+| 1 | [Nakatomi in 5 minutes](https://github.com/mrdulasolutions/NakatomiCRM/blob/main/docs/5-MINUTE-AGENT.md) (repo) |
+| 2 | **[[MCP-Tools]]** — curated `/mcp` surface |
+| 3 | **[[REST-API]]** — OpenAPI parity |
+| 4 | **[[Agent-Operating-System]]** — `entity_context`, handoffs, workforce model |
+| 5 | [AgentLab](https://github.com/mrdulasolutions/NakatomiCRM/blob/main/AgentLab.md) — production recipes |
 
-## Project
+---
+
+## What Nakatomi is (and is not)
+
+| Nakatomi **is** | Nakatomi **is not** |
+| --- | --- |
+| Structured CRM spine (contacts, companies, deals, graph, timeline) | A Attio/HubSpot UI clone |
+| Agent protocols (MCP + A2A task runtime + ACP context pack) | An orchestrator (Paperclip, etc.) |
+| Audit trail + scoped API keys + HITL approvals | A semantic memory engine |
+| Composable with external memory (Supermemory, DocDeploy, GBrain) | A rules/BPMN workflow builder |
+
+Design principles: [ETHOS.md](https://github.com/mrdulasolutions/NakatomiCRM/blob/main/ETHOS.md)
+
+---
+
+## Agent OS at a glance (P5)
+
+```text
+Orchestrator (optional)     Agent runtimes (Claude, Cursor, …)
+         │                              │
+         └────────── MCP / REST / A2A ──┘
+                        │
+                        ▼
+                 ┌──────────────┐
+                 │   NAKATOMI   │
+                 │ business     │
+                 │ state + audit│
+                 └──────┬───────┘
+                        │ MemoryLink
+                        ▼
+              Supermemory / DocDeploy / GBrain
+              (semantic recall — not source of truth)
+```
+
+**Shipped compounds:** `entity_context`, timeline `actor_label`, `agent_activity`, `explain_change`, handoffs — see **[[Agent-Operating-System]]**.
+
+**Next (P5.8):** decision boundaries — unresolved **business-state uncertainty** (distinct from action approvals).
+
+---
+
+## Wiki map
+
+### Core
+
+- **[[Home]]** (this page)
+- **[[Quickstart]]**
+- **[[Architecture]]**
+- **[[Agent-Operating-System]]**
+- **[[Protocols-and-Discovery]]**
+- **[[Dashboard]]**
+
+### Agent surface
+
+- **[[MCP-Tools]]**
+- **[[REST-API]]**
+- **[[Webhooks]]**
+- **[[Agent-Patterns]]**
+- **[[Workforce-and-Demos]]**
+
+### Data & ops
+
+- **[[Memory-Connectors]]**
+- **[[Ingest]]**
+- **[[Export-Import]]**
+- **[[Custom-Fields]]**
+- **[[Rate-Limiting]]**
+- **[[Deployment]]**
+- **[[Authentication]]**
+
+### Reference
 
 - **[[FAQ]]**
-- [Repository](https://github.com/mrdulasolutions/NakatomiCRM) — source + issues
-- [ROADMAP.md](https://github.com/mrdulasolutions/NakatomiCRM/blob/main/ROADMAP.md) — what's shipped, what's next
-- [AgentLab.md](https://github.com/mrdulasolutions/NakatomiCRM/blob/main/AgentLab.md) — agent deployment recipes
-- [ETHOS.md](https://github.com/mrdulasolutions/NakatomiCRM/blob/main/ETHOS.md) — the principles behind every decision
+- **[[Troubleshooting]]**
+- [ROADMAP.md](https://github.com/mrdulasolutions/NakatomiCRM/blob/main/ROADMAP.md)
+- [Repository](https://github.com/mrdulasolutions/NakatomiCRM)
 
-## At a glance
+---
+
+## System diagram
 
 ```mermaid
 %%{init: {"look": "handDrawn", "theme": "dark"}}%%
 flowchart LR
-    Agents[Claude / ChatGPT<br/>Cursor / Perplexity] --> Nakatomi
-    CLI[curl / scripts] --> Nakatomi
-    subgraph Nakatomi[Nakatomi]
+    Agents[Agent hosts<br/>Claude · Cursor · ChatGPT · …] --> MCP
+    Scripts[curl / CI] --> REST
+    Peers[Peer agents] --> A2A
+
+    subgraph Nakatomi[Nakatomi CRM]
         direction TB
-        REST[REST API]
-        MCP[MCP server]
+        REST[REST + OpenAPI]
+        MCP[MCP /mcp]
+        A2A[/a2a/tasks]
+        ACP[/acp/context]
+        AgentOS[/agent/* compounds]
         Worker[Webhook worker]
+        Schema[/schema · llms.txt · agent-card]
     end
+
     Nakatomi --> PG[(Postgres)]
-    Nakatomi --> Storage[(Files)]
-    Nakatomi -.->|optional| Memory[Memory connectors<br/>DocDeploy / Supermemory / GBrain]
+    Nakatomi --> Files[(Files)]
+    Nakatomi -.->|MEMORY_CONNECTORS| Mem[External memory]
+    Worker -.->|signed POST| WH[Your webhooks]
 ```
 
-Single Postgres is the source of truth. The MCP server and REST API run in
-the same FastAPI process and share a pool. The webhook worker is a
-background thread; memory connectors are pluggable adapters that mirror
-CRM mutations outbound and answer recall queries inbound.
+Single Postgres is the source of truth. REST and MCP share one FastAPI process and one connection pool. Memory connectors are optional adapters; **MemoryLink** rows bridge CRM entities to external document IDs even when env connectors are off.
+
+---
+
+## Public demo
+
+Production reference deploy: **https://nakatomi-production.up.railway.app**
+
+- Health: `/health`
+- Schema: `/schema`
+- MCP: `/mcp` (Bearer `nk_…`)
+- Audit UI: `/dashboard` (when enabled)
+
+One-click template: [railway.com/deploy/nakatomicrm](https://railway.com/deploy/nakatomicrm)

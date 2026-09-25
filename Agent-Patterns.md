@@ -50,6 +50,10 @@ How to stack Nakatomi with the tools agents already have:
 - [Nakatomi + Apollo / HubSpot / ImportYeti](https://github.com/mrdulasolutions/NakatomiCRM/blob/main/AgentLab.md#nakatomi--apollo--hubspot--importyeti)
 - [Nakatomi + memory systems](https://github.com/mrdulasolutions/NakatomiCRM/blob/main/AgentLab.md#nakatomi--memory-systems)
 
+## Workforce patterns
+
+Multi-agent takeover and Paperclip-style composition: **[[Workforce-and-Demos]]**.
+
 ## Contributing a pattern
 
 If you've built an agent pattern in production and it works, PR it into

@@ -36,7 +36,7 @@ Copy the API key now — it's only shown once.
 
 ```bash
 curl -s http://localhost:8000/health
-# {"ok":true,"version":"0.1.0"}
+# {"ok":true,"version":"1.0.10", ...}
 
 curl -s http://localhost:8000/schema | jq '.entities[].entity'
 # "contact" "company" "deal" "activity" "note" "task" "relationship" ...
@@ -107,11 +107,13 @@ curl -s http://localhost:8000/contacts -H "Authorization: Bearer nk_..." | jq
 
 ## Next steps
 
+- [Nakatomi in 5 minutes](https://github.com/mrdulasolutions/NakatomiCRM/blob/main/docs/5-MINUTE-AGENT.md) (repo) — fastest agent path
 - Read [[Architecture]] to understand what's wired to what
+- Read [[Agent-Operating-System]] for P5 compounds (`entity_context`, handoffs)
 - Read [[MCP-Tools]] for the full agent tool surface
-- Turn on the optional [[Dashboard]] if you want a read-only audit UI
-- Configure a [[Memory-Connectors|memory connector]] if your workflow needs
-  semantic recall
+- Open the **[[Dashboard]]** for a visual audit (screenshots on wiki)
+- Configure [[Memory-Connectors|memory connectors]] for server-side recall/mirror
+- One-click cloud: [Deploy on Railway](https://railway.com/deploy/nakatomicrm)
 - See [AgentLab.md](https://github.com/mrdulasolutions/NakatomiCRM/blob/main/AgentLab.md)
   for end-to-end agent patterns (24/7 SDR, deal orchestration, swarms)
 

@@ -1,1 +1,1 @@
-[Repository](https://github.com/mrdulasolutions/NakatomiCRM) · [Issues](https://github.com/mrdulasolutions/NakatomiCRM/issues) · MIT licensed · maintained by Matt Dula
+[Repository](https://github.com/mrdulasolutions/NakatomiCRM) · [Wiki Home](Home) · [Dashboard tour](Dashboard) · v1.0.10 · MIT · Matt Dula
