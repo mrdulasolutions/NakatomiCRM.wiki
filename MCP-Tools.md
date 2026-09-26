@@ -46,15 +46,28 @@ is wired internally, see [[Architecture]].
 | Tool | Signature |
 | --- | --- |
 | `search_companies` | `query? domain? tag? limit=25` |
-| `create_company` | `name, domain?, website?, industry?, employee_count?, annual_revenue?, description?, tags?, external_id?, data?` |
+| `get_company` | `company_id` |
+| `create_company` | `name, domain?, …` |
+| `update_company` | `company_id, updates: dict` |
 
 ## Deals + pipelines
 
 | Tool | Signature |
 | --- | --- |
 | `list_pipelines` | `()` — returns every pipeline with its stages |
-| `create_deal` | `name, amount?, currency="USD", pipeline_id?, stage_id?, primary_contact_id?, company_id?, expected_close_date?, tags?, data?` |
+| `search_deals` | `query? status? company_id? pipeline_id? stage_id? limit=25` |
+| `get_deal` | `deal_id` |
+| `create_deal` | `name, amount?, currency="USD", …` |
 | `move_deal_stage` | `deal_id, stage_slug` — auto-sets status on won/lost stages |
+
+**Example — "What's the status of the Acme deal?"**
+
+```
+> search_companies(query="Acme")
+> search_deals(query="Enterprise", company_id="<acme-id>")
+> get_deal(deal_id="<id>")
+# or: entity_context("deal", "Enterprise Deployment")
+```
 
 ```
 > list_pipelines()
@@ -78,6 +91,7 @@ is wired internally, see [[Architecture]].
 | `add_note` | `entity_type, entity_id, body, data?` |
 | `create_task` | `title, description?, due_at?, assignee_user_id?, entity_type?, entity_id?, data?` |
 | `list_tasks` | `status? assignee_user_id? limit=50` |
+| `complete_task` | `task_id` |
 
 ```
 > log_activity(kind="call", subject="intro", body="talked for 20 min about roadmap",

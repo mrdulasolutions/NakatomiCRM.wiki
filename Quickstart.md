@@ -12,7 +12,7 @@ Five minutes from `git clone` to a local MCP server your agent can talk to.
 
 ```bash
 git clone https://github.com/mrdulasolutions/NakatomiCRM.git
-cd NakatomiCRM
+cd NakatomiCRM   # directory name matches the repo — not "nakatomi"
 ./install.sh --seed you@example.com
 ```
 
