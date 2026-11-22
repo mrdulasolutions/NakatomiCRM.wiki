@@ -1,5 +1,11 @@
 # Memory Connectors
 
+> Keep external memory connectors disabled on shared deployments until
+> you have validated workspace isolation. Local CRM links remain available
+> without provider credentials. Recall can return an empty result when a
+> provider is unavailable. Workspace exports preserve external IDs, and
+> resolving them after restore requires compatible provider access.
+
 Nakatomi does **not** implement semantic memory on purpose (**spine, not soul**). Agents and services like Supermemory own rich recall; Nakatomi owns **structured business state** and durable **`MemoryLink`** bridges.
 
 Repo reference: [docs/MEMORY.md](https://github.com/mrdulasolutions/NakatomiCRM/blob/main/docs/MEMORY.md)
@@ -58,7 +64,7 @@ flowchart LR
     Merge --> Out[results + crm_links]
 ```
 
-Every CRM write can mirror to enabled connectors. **`memory_link`** always creates a link row regardless of env.
+Supported CRM write paths can mirror to enabled connectors on a best-effort basis. **`memory_link`** always creates a link row regardless of env.
 
 ---
 
@@ -70,7 +76,7 @@ Comma-separated list in the environment:
 MEMORY_CONNECTORS=docdeploy,supermemory
 ```
 
-Empty disables the whole subsystem. `/memory/*` endpoints still work but
+An empty setting disables provider recall and mirroring. `/memory/*` endpoints still work but
 return empty.
 
 ## DocDeploy
@@ -192,8 +198,7 @@ tuple. Re-posting the same link returns 409.
 Memory providers that notify on writes can POST to
 `/memory/webhook/<connector>`. The adapter's `parse_webhook` decodes the
 shape and creates matching `MemoryLink` rows automatically. Useful for
-bidirectional sync: a write in the memory system shows up as a linked
-memory in the CRM.
+link creation for recognized CRM references. Enable inbound delivery only with an adapter that verifies provider signatures.
 
 ## MCP tools
 

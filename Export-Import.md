@@ -2,6 +2,18 @@
 
 Portable workspace dumps. Makes the "user owns their data" ethos real.
 
+## Agent ZIP export in review
+
+[PR #32](https://github.com/mrdulasolutions/NakatomiCRM/pull/32) adds an agent tool that returns a browser download link
+valid for 10 minutes. It packages workspace JSON, a manifest, and restore
+instructions for an existing Railway, VPS, or local installation. Attachment
+bytes and timeline history are optional. The archive is for workspace data
+portability. Application deployment and PostgreSQL backups are separate.
+
+Keep attachment restore on staging pending storage-isolation fixes. Memory
+links preserve provider IDs and require compatible provider access after
+restore. The JSON export documented below is the current main-branch flow.
+
 ## Round-trip
 
 ```mermaid

@@ -2,6 +2,21 @@
 
 Nakatomi runs anywhere a Dockerfile + Postgres can run. Four supported paths.
 
+## Rollout checklist
+
+Set `ENVIRONMENT=production`, a unique random `SECRET_KEY`, and an explicit
+`PUBLIC_BASE_URL` for your canonical HTTPS origin. Set a `BOOTSTRAP_TOKEN`
+before exposing a fresh deployment. Keep `DASHBOARD_ENABLED=false` and
+`MEMORY_CONNECTORS` empty on public installations pending the security fixes.
+
+Test the account dashboard and MCP OAuth on staging before rollout. Use the
+public HTTPS `/mcp` URL to verify discovery, one scoped tool call, and
+disconnect. For export, dry-run import into a separate destination and verify
+attachments and provider references before relying on the archive.
+
+The dashboard and OAuth changes are pending in [PR #31](https://github.com/mrdulasolutions/NakatomiCRM/pull/31). ZIP
+exports are pending in [PR #32](https://github.com/mrdulasolutions/NakatomiCRM/pull/32).
+
 > **Read this first:** [docs/DEPLOYMENT_LESSONS.md](https://github.com/mrdulasolutions/NakatomiCRM/blob/main/docs/DEPLOYMENT_LESSONS.md)
 > captures the eleven gotchas we hit on our first Railway deploy (shell
 > wrapping, migration ordering, driver mismatch, duplicate Postgres, mcp

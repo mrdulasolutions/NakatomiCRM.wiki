@@ -6,6 +6,14 @@ Nakatomi Plaza branding (light panels, halftone skyline) matches welcome/OAuth p
 
 ---
 
+## Release status
+
+The current dashboard uses a workspace API key. Keep it disabled on public
+deployments while the security fixes are pending. The account-based dashboard,
+workspace picker, and agent connection controls are in [PR #31](https://github.com/mrdulasolutions/NakatomiCRM/pull/31).
+The agent ZIP export is in [PR #32](https://github.com/mrdulasolutions/NakatomiCRM/pull/32). These changes are available for
+branch testing and are awaiting release.
+
 ## Enable
 
 ```bash
@@ -15,7 +23,7 @@ DASHBOARD_ENABLED=true   # required in production-like ENV
 
 Open **`/dashboard`**, paste a workspace API key (`nk_…`) with read scopes. The key is stored in a **path-scoped cookie** (`nk_dashboard_key`). **Sign out** clears it.
 
-**Production:** [nakatomi-production.up.railway.app/dashboard](https://nakatomi-production.up.railway.app/dashboard) when the flag is on. Put SSO or a VPN in front if exposing beyond yourself.
+For local review, bind to loopback and use a read-scoped key. Keep `DASHBOARD_ENABLED=false` on public deployments pending the safety fixes.
 
 ---
 
