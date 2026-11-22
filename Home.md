@@ -12,7 +12,7 @@
 | --- | --- |
 | 1 | **[[Quickstart]]** — Docker local stack in ~5 minutes |
 | 2 | **[[Architecture]]** — how Postgres, MCP, webhooks, and memory fit together |
-| 3 | **[[Dashboard]]** — optional audit UI (screenshots + tour) |
+| 3 | **[[Dashboard]]** — sign-in, team invitations, and audit views |
 | 4 | **[[Deployment]]** — Railway one-click, Docker, Fly, VPS |
 | 5 | **[[Authentication]]** — API keys, scopes, OAuth |
 
@@ -136,7 +136,7 @@ Single Postgres is the source of truth. REST and MCP share one FastAPI process a
 
 ## Public demo
 
-Production reference deploy: **https://nakatomi-production.up.railway.app**
+Production reference deploy: **https://nakatomi-production-3c7aa7a7.up.railway.app**
 
 - Health: `/health`
 - Schema: `/schema`

@@ -70,4 +70,4 @@ Revoke key → `explain_change` → `entity_as_of` → PATCH → optional handof
 
 ## Public demo host
 
-https://nakatomi-production.up.railway.app — template: [RAILWAY_TEMPLATE.md](https://github.com/mrdulasolutions/NakatomiCRM/blob/main/docs/RAILWAY_TEMPLATE.md)
+https://nakatomi-production-3c7aa7a7.up.railway.app — template: [RAILWAY_TEMPLATE.md](https://github.com/mrdulasolutions/NakatomiCRM/blob/main/docs/RAILWAY_TEMPLATE.md)

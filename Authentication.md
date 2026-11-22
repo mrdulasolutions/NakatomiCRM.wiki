@@ -129,20 +129,16 @@ Nakatomi speaks OAuth 2.1 over HTTP for MCP clients that expect it (Claude
 Desktop's connector GUI, ChatGPT Custom Connectors, anything else
 following the MCP auth spec).
 
-### Pending session and OAuth upgrade
+### Dashboard sessions and MCP tokens
 
-[PR #31](https://github.com/mrdulasolutions/NakatomiCRM/pull/31) adds browser sessions with password or configured SSO
-and resource-bound MCP access tokens. On that branch, access tokens are
-for `/mcp`, refresh tokens are for renewal, and renewal uses the registered
-client ID. Migration 0017 retires legacy OAuth access tokens. Verify renewal
-or reconnection on staging before rollout.
+The dashboard uses browser sessions with a password or configured SSO. For
+team invitations and account recovery, see [[Dashboard]]. MCP access tokens
+are scoped to `/mcp`. Refresh tokens renew access for the registered client.
+Migration 0017 retires legacy OAuth access tokens.
 
-For a headless Grok or DOT runtime, use a dedicated scoped credential
-stored in the runtime's secret store. Browser-capable clients can use OAuth
-consent. See [[Dashboard]] for the release status and [[Deployment]] for
-public URL configuration.
-
-The endpoint reference below describes the current main branch.
+For headless Grok or DOT runtimes, use a dedicated scoped credential stored in
+the runtime’s secret store. Browser-capable clients can use OAuth consent.
+See [[Deployment]] for public URL configuration.
 
 ### Discovery
 
